@@ -9,7 +9,7 @@ Look for Atlassian tools in this session. If there are none, ask the founder to 
 
 Check [Atlassian's current instructions](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/) if the address is refused; it has changed before. If the founder has no Atlassian site, they create one themselves. Check the free plan's current limits with them.
 
-Never ask for an API token or password in the chat.
+The founder signs in on Atlassian's own page, never in the chat.
 
 ## 2. The right site
 

@@ -27,7 +27,7 @@ Follow [the Atlassian guide](references/atlassian.md). In short: get access, che
 
 ## GitHub Issues
 
-Check that `gh auth status` works and that the repository exists. Show the plan: one label per epic, one milestone per release, one issue per story with its key at the start of the title. After a yes, create them in backlog order, and skip any whose key already exists.
+Check that this session can reach GitHub and that the repository exists. If it can't, ask the founder to connect GitHub; you cannot sign in for them. Show the plan: one label per epic, one milestone per release, one issue per story with its key at the start of the title. After a yes, create them in backlog order, and skip any whose key already exists.
 
 ## Always
 

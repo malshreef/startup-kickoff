@@ -74,6 +74,7 @@ A larger team uses more of your Claude usage on each story, so start small and a
 - Your answers are saved in `.startup-kickoff/config.json`. Commit it, so you can change the team later.
 - Files you edit by hand are never overwritten. New versions go to `.startup-kickoff/pending/` for you to merge.
 - The plugin asks before it creates anything in Jira, Confluence or GitHub. It never creates accounts, buys anything or deploys.
+- `directory/` holds a second edition without scripts, for Claude's plugin directory. It asks the same questions; Claude writes the team files itself and draws the team as a diagram in the page. Install only one of the two.
 - The interview is in your language. The generated team files are in English.
 
 ## Develop
@@ -81,6 +82,7 @@ A larger team uses more of your Claude usage on each story, so start small and a
 ```bash
 python3 -m unittest discover tests        # over 500 kinds of project
 python3 examples/refresh.py               # after changing a template
+python3 tools/build_directory_edition.py  # after any change to the plugin
 claude plugin validate --strict plugins/startup-kickoff
 claude --plugin-dir plugins/startup-kickoff  # try it without installing
 ```

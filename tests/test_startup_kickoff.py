@@ -244,5 +244,55 @@ class Examples(unittest.TestCase):
                 self.assertEqual((folder / name).read_text(encoding="utf-8"), files[f"docs/team/{name}"], "run python3 examples/refresh.py")
 
 
+class DirectoryEdition(unittest.TestCase):
+    """Anthropic's directory takes only instructions and pictures from a publisher that is not verified."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(REPO / "tools"))
+        import build_directory_edition as edition
+        cls.files, cls.out = edition.edition(), edition.OUT
+        cls.texts = {p: c.decode("utf-8") for p, c in cls.files.items() if not p.endswith(".png")}
+        cls.guide = cls.texts["skills/team/references/build.md"]
+
+    def test_is_up_to_date(self):
+        on_disk = {p.relative_to(self.out).as_posix(): p for p in self.out.rglob("*") if p.is_file()}
+        self.assertEqual(set(on_disk), set(self.files), "run python3 tools/build_directory_edition.py")
+        for path, content in self.files.items():
+            self.assertEqual(on_disk[path].read_bytes().replace(b"\r\n", b"\n") if path in self.texts else on_disk[path].read_bytes(), content, path)
+
+    def test_holds_no_script(self):
+        for path, text in self.texts.items():
+            self.assertRegex(path, r"(\.md|/plugin\.json|^LICENSE)$")
+            self.assertNotRegex(path.lower(), r"(^|/)(claude|claude\.local|agents)\.md$|(^|/)(commands|agents|scripts|hooks)/")
+            self.assertFalse(text.startswith("#!"), path)
+            self.assertNotRegex(text, r"\.py\b|\bpython|\bpy -3|CLAUDE_PLUGIN_ROOT|\[\[|!`|gh auth", path)
+        self.assertLess(sum(map(len, self.texts.values())), 500 * 1024)
+
+    def test_links_reach_a_file(self):
+        for path, text in self.texts.items():
+            for link in re.findall(r"\]\(([^)#:]+)\)", text):
+                target = (self.out / path).parent / link
+                self.assertTrue(target.exists(), f"{path} links to {link}")
+
+    def test_guide_covers_what_the_templates_use(self):
+        names, values = set(), set()
+        for path, text in self.texts.items():
+            if path.startswith("skills/team/references/") and not path.endswith("build.md"):
+                for tag in re.findall(r"\{\{([^{}]+)\}\}", text):
+                    if tag.startswith("#if "):
+                        names |= {n.strip().lstrip("!") for n in tag[4:].split("|")}
+                    elif tag not in ("else", "/if") and not tag.startswith("paths:"):
+                        values.add(tag)
+        for name in (names - set(st.ROLES) - set(st.CHOICES["surfaces"])) | values:
+            self.assertIn(f"`{name}`", self.guide)
+
+    def test_guide_has_every_owned_path(self):
+        for raw in every_kind_of_project():
+            cfg = st.check(raw)
+            for path, _, purpose in st.owned_paths(cfg, st.pick_roles(cfg)):
+                self.assertRegex(self.guide, rf"\| `{re.escape(path)}` \| [^|]+ \| {re.escape(purpose)} \|")
+
+
 if __name__ == "__main__":
     unittest.main()

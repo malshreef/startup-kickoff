@@ -1,0 +1,24 @@
+{
+  "name": "startup-kickoff",
+  "displayName": "Startup Kickoff",
+  "version": "0.2.2",
+  "description": "Interviews you, then sets up a Claude Code agent team sized to your project, a first PRD and backlog, and a draft architecture.",
+  "author": {
+    "name": "malshreef",
+    "url": "https://github.com/malshreef"
+  },
+  "homepage": "https://github.com/malshreef/startup-kickoff",
+  "repository": "https://github.com/malshreef/startup-kickoff",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "team",
+    "prd",
+    "architecture",
+    "scaffolding",
+    "startup",
+    "jira"
+  ],
+  "supportUrl": "https://github.com/malshreef/startup-kickoff/issues",
+  "documentationUrl": "https://github.com/malshreef/startup-kickoff#readme"
+}
