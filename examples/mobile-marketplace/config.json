@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "project": { "name": "Borrow Box", "pitch": "Lets neighbours lend and borrow tools", "founder": "Alex", "domain": "peer-to-peer rental", "languages": ["English", "Spanish"], "rtl": false, "key": "BOX" },
+  "surfaces": ["mobile", "admin"],
+  "mobile": { "tech": "flutter", "platforms": ["ios", "android"] },
+  "team": { "design": "full", "devops": "full", "data": "full", "ai": false, "monitoring": true },
+  "environments": ["dev/test", "production"],
+  "tracker": "jira-confluence",
+  "cloud": "AWS, serverless"
+}

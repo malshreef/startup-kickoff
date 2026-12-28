@@ -1,0 +1,12 @@
+{
+  "name": "startup-kickoff",
+  "description": "Start a new software project with an agent team, a PRD and a draft architecture.",
+  "owner": { "name": "malshreef" },
+  "plugins": [
+    {
+      "name": "startup-kickoff",
+      "source": "./plugins/startup-kickoff",
+      "description": "Interviews you, then sets up a Claude Code agent team sized to your project, a first PRD and backlog, and a draft architecture."
+    }
+  ]
+}

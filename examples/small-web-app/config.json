@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "project": { "name": "Tidy Clinic", "pitch": "Lets small clinics fill cancelled visits from a waiting list", "founder": "Sam", "domain": "clinic scheduling", "languages": ["English"], "rtl": false, "key": "TIDY" },
+  "surfaces": ["web"]
+}

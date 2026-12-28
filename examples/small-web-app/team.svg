@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 592" width="620" height="592" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, Noto Sans Arabic, Tahoma, Arial, sans-serif" role="img" aria-labelledby="t">
+<title id="t">Tidy Clinic: the agent team</title>
+<rect width="620" height="592" rx="16" fill="#f8fafc"/>
+<text x="310" y="40" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Tidy Clinic</text>
+<rect x="170" y="62" width="280" height="58" rx="12" fill="#0f172a"/>
+<text x="310" y="87" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Founder</text>
+<text x="310" y="106" font-size="12.5" font-weight="400" fill="#e2e8f0" text-anchor="middle">Sam</text>
+<rect x="170" y="156" width="280" height="58" rx="12" fill="#334155"/>
+<text x="310" y="181" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Product manager</text>
+<text x="310" y="200" font-size="12.5" font-weight="400" fill="#e2e8f0" text-anchor="middle">Runs one epic until it is finished</text>
+<path d="M310 120V156M310 214V252" stroke="#94a3b8" stroke-width="2" fill="none"/>
+<path d="M194 252H426" stroke="#94a3b8" stroke-width="2" fill="none"/>
+<path d="M194 252V296" stroke="#94a3b8" stroke-width="2" fill="none"/>
+<rect x="87" y="296" width="214" height="32" rx="8" fill="#2563eb"/>
+<text x="194" y="317" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Build</text>
+<rect x="87" y="340" width="214" height="62" rx="10" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.45"/>
+<text x="101" y="366" font-size="14.5" font-weight="650" fill="#0f172a" text-anchor="start">Architect</text>
+<text x="101" y="385" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Plans, contracts and reviews</text>
+<rect x="87" y="412" width="214" height="62" rx="10" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.45"/>
+<text x="101" y="438" font-size="14.5" font-weight="650" fill="#0f172a" text-anchor="start">Backend engineer</text>
+<text x="101" y="457" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Logic, storage and APIs</text>
+<rect x="87" y="484" width="214" height="62" rx="10" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.45"/>
+<text x="101" y="510" font-size="14.5" font-weight="650" fill="#0f172a" text-anchor="start">Web developer</text>
+<text x="101" y="529" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Web interface</text>
+<path d="M426 252V296" stroke="#94a3b8" stroke-width="2" fill="none"/>
+<rect x="319" y="296" width="214" height="32" rx="8" fill="#be123c"/>
+<text x="426" y="317" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Check</text>
+<rect x="319" y="340" width="214" height="62" rx="10" fill="#ffffff" stroke="#be123c" stroke-opacity="0.45"/>
+<text x="333" y="366" font-size="14.5" font-weight="650" fill="#0f172a" text-anchor="start">QA engineer</text>
+<text x="333" y="385" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Tests and verification</text>
+<rect x="319" y="412" width="214" height="62" rx="10" fill="#ffffff" stroke="#be123c" stroke-opacity="0.45"/>
+<text x="333" y="438" font-size="14.5" font-weight="650" fill="#0f172a" text-anchor="start">Domain expert</text>
+<text x="333" y="457" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Is it right for the field?</text>
+<rect x="319" y="484" width="214" height="62" rx="10" fill="#ffffff" stroke="#be123c" stroke-opacity="0.45"/>
+<text x="333" y="510" font-size="14.5" font-weight="650" fill="#0f172a" text-anchor="start">Security reviewer</text>
+<text x="333" y="529" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Privacy, access and abuse</text>
+</svg>
