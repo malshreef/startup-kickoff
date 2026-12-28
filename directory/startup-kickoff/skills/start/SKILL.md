@@ -16,7 +16,7 @@ Read it from the first word of the arguments. The rest is the idea.
 
 | First word | Mode | What the founder answers |
 | --- | --- | --- |
-| anything else, or nothing | **default** | The main parameters: about 12 questions in three rounds |
+| anything else, or nothing | **default** | The main parameters: about 10 questions in three rounds |
 | `detailed` | **detailed** | Every parameter: about 30 questions in eight rounds |
 | `assume` | **assume** | Nothing. You choose the most sensible value for each parameter and list your choices |
 
@@ -60,13 +60,12 @@ Show one table with every parameter, its value, and who chose it: the founder, o
 | Product | `startup-kickoff:prd` | `docs/PRD.md`, `docs/backlog.csv` |
 | Team | `startup-kickoff:team` | `.claude/agents/`, `CLAUDE.md`, `docs/team/` with a diagram, `docs/PARAMETERS.md`, starting folders |
 | Architecture | `startup-kickoff:architecture` | `docs/architecture/ARCHITECTURE.md` draft 0, first decision record |
-| Workspace | `startup-kickoff:workspace` | Jira and Confluence, or GitHub Issues. Skip it when the tracker is files only |
 
-No mode covers creating anything outside this folder. Jira, Confluence and GitHub always need the founder's yes to the plan, and assume mode uses files only.
+No mode covers creating anything outside this folder.
 
 ## 6. Finish
 
 1. Check that the pieces agree: the PRD, the config, the architecture and `CLAUDE.md` name the same surfaces, cloud and environments, and the backlog follows its format: every story has its own ID, an epic, a release and criteria.
-2. If the folder is not a git repository, offer to run `git init` and make the first commit. Create or push a remote repository only if the founder asks, and ask whether it is public or private.
+2. If the folder is not a git repository, suggest that the founder makes it one, so that every change can be undone.
 3. Close with a short summary: the team, the MVP in one line, and the assumptions that matter most, with the most costly to change later first. In assume mode, say that any of them can be changed by naming it, and that `docs/PARAMETERS.md` lists them all.
 4. Give the next command, `/run-epic E1 MVP`. New project agents and skills load when a session starts, so tell the founder to open a new session in the project folder first.

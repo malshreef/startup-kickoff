@@ -58,7 +58,7 @@ The tracker is `epics/<ID>.md`, which you keep up to date yourself. It has one t
 {{#if security-reviewer}}
 8. **security-reviewer** checks the stories flagged `security`. Record it.
 {{/if}}
-9. Commit the story with its key in the message{{#if jira|github}}, update its status in the tracker the founder uses{{/if}}, then take the next one.
+9. Commit the story with its key in the message, then take the next one.
 
 Any fail empties the Passed column and adds one to Fails, so the story goes through the checks again. Send the finding back word for word. After three failures mark the story blocked: stop guessing, ask the founder, and carry on with stories that don't depend on it.
 
@@ -81,7 +81,7 @@ Have **{{release_owner}}** write the release note and the rollback step. Ask the
 {{/if}}
 {{#if production-monitor}}
 
-At the first production release, ask the founder for a daily time, then schedule the `monitor-production` skill. Accepted bugs go ahead of new stories.
+At the first production release, tell the founder that running `/monitor-production` once a day gives them the report. Accepted bugs go ahead of new stories.
 {{/if}}
 
 ## Ask the founder before

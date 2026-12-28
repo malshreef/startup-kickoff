@@ -1,6 +1,6 @@
 ---
 name: monitor-production
-description: Run the daily check of production after go-live and report bugs and improvement ideas. Use on the daily schedule or when asked how production is doing.
+description: Run the daily check of production after go-live and report bugs and improvement ideas. Use when asked how production is doing.
 ---
 
 1. Confirm that a production version is live in `docs/release/`. If none is, say so and stop.

@@ -57,7 +57,7 @@ Before these groups, ask how big the team should be: the core only, what you rec
 
 Read [the build guide](references/build.md) and follow it part by part. It has the config, the rules for picking roles, the templates and the final check.
 
-1. For a new team without a config, write `.startup-kickoff/config.json` from the answers. `project.key` is the short code for stories, such as `SHOP`; use the one already in `docs/backlog.csv`. Leave `tracker`, `cloud`, `interview` and `parameters` as they are; other steps set them. Use `roles.add` and `roles.remove` for anything the answers don't cover.
+1. For a new team without a config, write `.startup-kickoff/config.json` from the answers. `project.key` is the short code for stories, such as `SHOP`; use the one already in `docs/backlog.csv`. Leave `cloud`, `interview` and `parameters` as they are; other steps set them. Use `roles.add` and `roles.remove` for anything the answers don't cover.
 2. Work out the roles and show the founder the team: who is on it, why, and who was left out. Ask for a yes *(standalone)*.
 3. Write the files, then do every check in the last part of the guide.
 4. Link the founder to `docs/team/TEAM.md`.

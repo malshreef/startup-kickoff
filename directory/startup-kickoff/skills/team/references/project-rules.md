@@ -7,15 +7,6 @@
 - `docs/team/TEAM.md` shows the team and why each role is on it.
 - `epics/<ID>.md` is the live state of an epic. Only the product manager changes it.
 - To work an epic, use the `run-epic` skill, for example `/run-epic E1 MVP`.
-{{#if jira}}
-- Jira shows the status of each story, under the project key {{key}}. The evidence for each check stays in `epics/`.
-{{/if}}
-{{#if confluence}}
-- Confluence holds the readable copies of the PRD, decisions and release notes. The files here are the originals.
-{{/if}}
-{{#if github}}
-- GitHub Issues show the status of each story. The evidence for each check stays in `epics/`.
-{{/if}}
 
 ## Rules for everyone
 

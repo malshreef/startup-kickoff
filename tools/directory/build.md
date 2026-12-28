@@ -97,9 +97,6 @@ A name in a condition holds when it is a role on the team, a value in `surfaces`
 | `rtl` | `project.rtl` is true |
 | `stores` | `surfaces` has `mobile` |
 | `ios` | `surfaces` has `mobile` and `mobile.platforms` has `ios` |
-| `jira` | `tracker` is `jira` or `jira-confluence` |
-| `confluence` | `tracker` is `jira-confluence` |
-| `github` | `tracker` is `github` |
 
 | Value | What to write |
 | --- | --- |

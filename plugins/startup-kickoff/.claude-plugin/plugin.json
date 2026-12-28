@@ -1,7 +1,7 @@
 {
   "name": "startup-kickoff",
   "displayName": "Startup Kickoff",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Interviews you, then sets up a Claude Code agent team sized to your project, a first PRD and backlog, and a draft architecture.",
   "author": {
     "name": "malshreef",

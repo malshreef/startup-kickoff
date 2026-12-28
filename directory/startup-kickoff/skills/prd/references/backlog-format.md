@@ -1,6 +1,6 @@
 # Backlog format
 
-`docs/backlog.csv` is UTF-8 with these nine columns, in this order. It can be imported into Jira, and the product manager works from it.
+`docs/backlog.csv` is UTF-8 with these nine columns, in this order. The product manager works from it.
 
 ```csv
 Issue Type,Issue ID,Summary,Description,Acceptance Criteria,Priority,Release,Parent,Labels

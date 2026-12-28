@@ -9,7 +9,7 @@ Record each one in the config under `parameters`, by the name in the first colum
 }
 ```
 
-`from` is `founder` (they answered), `delegated` (they said "you decide") or `assumed` (nobody asked them). When one answer settles another, such as Core settling `design` as none, record both as `founder` and don't ask twice. These settings go in their own fields too: `surfaces`, `mobile`, `team`, `environments`, `tracker`, `cloud`.
+`from` is `founder` (they answered), `delegated` (they said "you decide") or `assumed` (nobody asked them). When one answer settles another, such as Core settling `design` as none, record both as `founder` and don't ask twice. These settings go in their own fields too: `surfaces`, `mobile`, `team`, `environments`, `cloud`.
 
 ## Default mode: the main parameters
 
@@ -31,7 +31,6 @@ All of these are asked in default and detailed mode.
 | `team_size` | How big should the agent team be? | See "Team sizes" below | Recommended |
 | `mobile_tech` | Which technology for the phone app? (only with a phone app) | Flutter; React Native; native Swift and Kotlin; Kotlin Multiplatform | Flutter, or React Native when the web app uses React |
 | `monitoring` | Should an agent check production every day after launch? | Yes; no | Yes when outside customers depend on it |
-| `tracker` | Where should the work be tracked? | Files only; GitHub Issues; Jira; Jira and Confluence | Files only |
 
 **Round 3, the platform**
 

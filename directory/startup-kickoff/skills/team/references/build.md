@@ -44,7 +44,6 @@ Follow this in order. The files must agree with each other, so work out the team
   "environments": [
     "production"
   ],
-  "tracker": "files",
   "cloud": "",
   "interview": {
     "mode": ""
@@ -60,7 +59,6 @@ Allowed values:
 - design: `none`, `one`, `full`
 - devops: `none`, `one`, `full`
 - data: `none`, `analyst`, `full`
-- tracker: `files`, `github`, `jira`, `jira-confluence`
 - mobile tech: `flutter`, `react-native`, `native`, `kotlin-multiplatform`
 
 - `project.name`, `pitch`, `founder` and `domain` are required. `project.key` is 2 to 10 capital letters or digits, starting with a letter.
@@ -69,7 +67,7 @@ Allowed values:
 - `interview.mode` is `default`, `detailed` or `assume`, or empty when there was no interview.
 - `parameters` holds each answer as `{ "value": "…", "from": "founder" }`, where `from` is `founder`, `delegated` or `assumed`.
 
-**Stop if the interview is incomplete.** These are the main parameters: `customer`, `first_version`, `surfaces`, `languages`, `team_size`, `mobile_tech`, `monitoring`, `tracker`, `cloud`, `shape`, `environments`, `budget`. These are the detailed ones: `evidence`, `out_of_scope`, `business_model`, `deadline`, `design`, `devops`, `data`, `ai`, `personal_data`, `regulation`, `data_location`, `worst_failure`, `stack`, `sign_in`, `integrations`, `scale`, `mobile_platforms`, `mobile_device`. In default mode every main parameter must be present and none may be `assumed`. In detailed mode the same holds for all of them. In assume mode all must be present. Skip `mobile_tech`, `mobile_platforms` and `mobile_device` without a phone app. If something is missing, go back and ask the founder. Never relabel an assumption to get past this.
+**Stop if the interview is incomplete.** These are the main parameters: `customer`, `first_version`, `surfaces`, `languages`, `team_size`, `mobile_tech`, `monitoring`, `cloud`, `shape`, `environments`, `budget`. These are the detailed ones: `evidence`, `out_of_scope`, `business_model`, `deadline`, `design`, `devops`, `data`, `ai`, `personal_data`, `regulation`, `data_location`, `worst_failure`, `stack`, `sign_in`, `integrations`, `scale`, `mobile_platforms`, `mobile_device`. In default mode every main parameter must be present and none may be `assumed`. In detailed mode the same holds for all of them. In assume mode all must be present. Skip `mobile_tech`, `mobile_platforms` and `mobile_device` without a phone app. If something is missing, go back and ask the founder. Never relabel an assumption to get past this.
 
 ## 2. The roles
 
@@ -146,9 +144,6 @@ A name in a condition holds when it is a role on the team, a value in `surfaces`
 | `rtl` | `project.rtl` is true |
 | `stores` | `surfaces` has `mobile` |
 | `ios` | `surfaces` has `mobile` and `mobile.platforms` has `ios` |
-| `jira` | `tracker` is `jira` or `jira-confluence` |
-| `confluence` | `tracker` is `jira-confluence` |
-| `github` | `tracker` is `github` |
 
 | Value | What to write |
 | --- | --- |
