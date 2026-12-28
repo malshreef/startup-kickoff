@@ -2,12 +2,9 @@
 
 ## 1. Access
 
-Look for Atlassian tools in this session. If there are none, ask the founder to connect them; you cannot sign in for them.
+Look for Atlassian tools in this session. If there are none, ask the founder to connect the Atlassian connector from Claude's directory in their connector settings; you cannot sign in for them. If they would rather not, keep the work in files and stop here.
 
-- **Claude Code:** `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then `/mcp` in a session to sign in.
-- **claude.ai, desktop or a cloud session:** add the Atlassian connector in the connector settings.
-
-Check [Atlassian's current instructions](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/) if the address is refused; it has changed before. If the founder has no Atlassian site, they create one themselves. Check the free plan's current limits with them.
+If the founder has no Atlassian site, they create one themselves. Check the free plan's current limits with them.
 
 The founder signs in on Atlassian's own page, never in the chat.
 
@@ -17,7 +14,7 @@ List the sites the connection reaches, and name the one you will use. If it is t
 
 ## 3. Permission to create a project
 
-Creating a project needs the `manage_jira` permission group, which is [off by default](https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/) and turned on by an Atlassian admin. After it is turned on, the tools may appear only in a new session. Without it, the founder creates an empty project with the key from the config, and you fill it.
+Creating a project needs the `manage_jira` permission group, which is off by default and turned on by an Atlassian admin. After it is turned on, the tools may appear only in a new session. Without it, the founder creates an empty project with the key from the config, and you fill it.
 
 ## 4. The plan to approve
 

@@ -266,6 +266,7 @@ class DirectoryEdition(unittest.TestCase):
             self.assertRegex(path, r"(\.md|/plugin\.json|^LICENSE)$")
             self.assertNotRegex(path.lower(), r"(^|/)(claude|claude\.local|agents)\.md$|(^|/)(commands|agents|scripts|hooks)/")
             self.assertFalse(text.startswith("#!"), path)
+            self.assertNotRegex(text, r"(?i)\bmcp\b|mcp\.", f"{path} must not have people add a server")
             self.assertNotRegex(text, r"\.py\b|\bpython|\bpy -3|CLAUDE_PLUGIN_ROOT|\[\[|!`|gh auth", path)
         self.assertLess(sum(map(len, self.texts.values())), 500 * 1024)
 

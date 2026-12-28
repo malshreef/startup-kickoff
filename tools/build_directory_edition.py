@@ -56,6 +56,19 @@ CHANGES = {
         ('then run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/startup_kickoff.py" build .` (`python` or `py -3` if `python3` is missing).',
          f"then update the lines about the tracker in `CLAUDE.md` and `.claude/agents/product-manager.md`, as {BUILD} describes."),
     ],
+    # The directory refuses text that has people add a server it has not reviewed. Naming a listed connector is allowed.
+    "skills/workspace/references/atlassian.md": [
+        ("""If there are none, ask the founder to connect them; you cannot sign in for them.
+
+- **Claude Code:** `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then `/mcp` in a session to sign in.
+- **claude.ai, desktop or a cloud session:** add the Atlassian connector in the connector settings.
+
+Check [Atlassian's current instructions](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/) if the address is refused; it has changed before. If the founder""",
+         """If there are none, ask the founder to connect the Atlassian connector from Claude's directory in their connector settings; you cannot sign in for them. If they would rather not, keep the work in files and stop here.
+
+If the founder"""),
+        ("which is [off by default](https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/) and turned on by an Atlassian admin", "which is off by default and turned on by an Atlassian admin"),
+    ],
     "skills/start/references/parameters.md": [
         ("The settings that the generator uses go in their own fields too:", "These settings go in their own fields too:"),
     ],
