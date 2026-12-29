@@ -213,12 +213,97 @@ class Tracker(unittest.TestCase):
         self.assertEqual(self.run_it("start", "E1")[0], 0)
         self.assertEqual(self.run_it("need", "E1", "TIDY-1", "domain")[0], 0)
         self.assertNotEqual(self.run_it("need", "E1", "TIDY-1", "data")[0], 0, "this team has no analyst")
+        self.assertEqual(self.run_it("need", "E1", "TIDY-1", "accept")[0], 0)
         self.assertNotEqual(self.run_it("pass", "E1", "TIDY-1", "review", "--evidence", "x")[0], 0, "QA comes first")
         for check in ("qa", "review"):
             self.run_it("pass", "E1", "TIDY-1", check, "--evidence", "x")
             self.assertEqual(self.run_it("check", "E1")[0], 1)
+        self.assertNotEqual(self.run_it("pass", "E1", "TIDY-1", "accept", "--evidence", "x")[0], 0, "the checks come first")
+        self.assertNotEqual(self.run_it("merged", "E1", "--evidence", "x")[0], 0, "the checks come first")
         self.run_it("pass", "E1", "TIDY-1", "domain", "--evidence", "x")
         self.assertEqual(self.run_it("check", "E1")[0], 0)
+
+    def test_done_needs_the_merge_and_the_founder(self):
+        self.backlog(*(["Story", f"TIDY-{n}", "Pick", "", "Shows slots", "High", "MVP", "E1", ""] for n in (1, 2)))
+        self.run_it("start", "E1")
+        self.run_it("need", "E1", "TIDY-1", "accept")
+
+        def states():
+            return re.findall(r"TIDY-\d +(to do|in progress|in review|waiting for you|blocked|done) ", self.run_it("board", "E1")[1])
+        self.assertEqual(states(), ["to do", "to do"])
+        self.run_it("begin", "E1", "TIDY-1")
+        self.run_it("begin", "E1", "TIDY-2")
+        self.run_it("ready", "E1", "TIDY-2")
+        self.assertEqual(states(), ["in progress", "in review"])
+        for story in ("TIDY-1", "TIDY-2"):
+            for check in ("qa", "review"):
+                self.run_it("pass", "E1", story, check, "--evidence", "x")
+        self.assertEqual(states(), ["waiting for you", "in review"])
+        self.assertEqual(self.run_it("merged", "E1", "--evidence", "pull request 1")[0], 0)
+        self.assertEqual(states(), ["waiting for you", "done"])
+        self.run_it("pass", "E1", "TIDY-1", "accept", "--evidence", "Sam said yes")
+        self.assertEqual(states(), ["done", "done"])
+        self.run_it("fail", "E1", "TIDY-1", "--reason", "wrong day")
+        self.assertEqual(states(), ["in progress", "done"])
+
+    def sprint(self, day, *args):
+        """Runs tools/sprint.py as if today were that day."""
+        code = "import sys, datetime; sys.path.insert(0, sys.argv[1]); import sprint; sprint.main(sys.argv[3:], datetime.date.fromisoformat(sys.argv[2]))"
+        r = subprocess.run([sys.executable, "-c", code, str(self.root / "tools"), day, *args], capture_output=True, text=True, encoding="utf-8")
+        return r.returncode, r.stdout + r.stderr
+
+    def read(self, name):
+        return (self.root / "docs/sprints" / name).read_text(encoding="utf-8")
+
+    def test_a_whole_sprint(self):
+        self.backlog(*(["Story", f"TIDY-{n}", f"Pick | {n}", "", "Shows slots", "High", "MVP", "E1", ""] for n in range(1, 5)))
+        self.assertNotEqual(self.sprint("2030-01-07", "update")[0], 0, "nothing planned yet")
+        self.assertNotEqual(self.sprint("2030-01-07", "plan", "TIDY-9")[0], 0, "not in the backlog")
+        self.assertEqual(self.sprint("2030-01-07", "plan", "TIDY-1", "TIDY-2", "TIDY-3", "--goal", "Book a visit")[0], 0)
+        self.assertIn("Sprint 1, 2030-01-07 to 2030-01-13: 7 days left", self.read("PROGRESS.md"))
+        self.assertNotEqual(self.sprint("2030-01-08", "plan", "TIDY-4")[0], 0, "sprint 1 is open")
+        self.run_it("start", "E1")
+        self.run_it("need", "E1", "TIDY-2", "accept")
+        for story in ("TIDY-1", "TIDY-2", "TIDY-4"):
+            for check in ("qa", "review"):
+                self.run_it("pass", "E1", story, check, "--evidence", "12 tests passed")
+        self.run_it("block", "E1", "TIDY-3", "--reason", "needs the price list from Sam")
+        self.sprint("2030-01-09", "drop", "TIDY-3", "--reason", "later")
+        self.sprint("2030-01-09", "add", "TIDY-3", "--reason", "back again")
+        self.sprint("2030-01-09", "note", "decision", "Prices stay hidden")
+        page = self.read("PROGRESS.md")
+        waiting, held = page.split("## Waiting for you")[1].split("## Held up")
+        self.assertIn("TIDY-2", waiting)
+        self.assertIn("needs the price list from Sam", held.split("## Stories")[0])
+        self.assertIn("0 of 3 done", page)
+        self.run_it("unblock", "E1", "TIDY-3", "--reason", "got it")
+        for check in ("qa", "review"):
+            self.run_it("pass", "E1", "TIDY-3", check, "--evidence", "x")
+        self.sprint("2030-01-12", "update")
+        self.assertIn("Merge its pull request", self.read("PROGRESS.md"))
+        self.run_it("merged", "E1", "--evidence", "pull request 1")
+        code, out = self.sprint("2030-01-13", "close")
+        self.assertIn("next sprint: TIDY-2", out)
+        report = self.read("sprint-1.md")
+        for words in ("2 of 3 planned stories are done", "Prices stay hidden", "added TIDY-3. back again", "Book a visit"):
+            self.assertIn(words, report)
+        self.assertIn("3 of 4 done", self.read("PROGRESS.md"), "the release counts every story")
+        self.run_it("pass", "E1", "TIDY-2", "accept", "--evidence", "Sam said yes")
+        self.sprint("2030-01-14", "update")
+        self.assertEqual(self.read("sprint-1.md"), report, "a closed sprint keeps its result")
+        self.assertNotEqual(self.sprint("2030-01-14", "note", "good", "x")[0], 0)
+        self.assertNotEqual(self.sprint("2030-01-14", "plan", "TIDY-2")[0], 0, "already done")
+
+    def test_sprint_length_is_a_setting(self):
+        def built(**changes):
+            return st.make_files(st.check(config(**changes)))[1]
+        self.assertIn("DAYS = 14\n", built(sprint={"days": 14})["tools/sprint.py"])
+        none = built(sprint={"days": 0})
+        self.assertFalse([p for p in none if "sprint" in p])
+        for path, text in none.items():
+            self.assertNotIn("sprint", text.lower() if path != "docs/PARAMETERS.md" else "", path)
+        with self.assertRaises(st.ConfigError):
+            built(sprint={"days": 5})
 
     def test_lint_finds_mistakes(self):
         self.backlog(["Story", "TIDY-1", "Pick", "", "", "High", "MVP", "E9", ""], ["Story", "TIDY-1", "", "", "x", "High", "", "E1", ""])

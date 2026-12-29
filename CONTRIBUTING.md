@@ -7,7 +7,7 @@ Ideas, bug reports and pull requests are welcome.
 | Path | What it holds |
 | --- | --- |
 | `plugins/startup-kickoff/skills/` | The interviews: what to ask, and what to do with the answers |
-| `plugins/startup-kickoff/templates/` | The agents, rules and tracker that are written into a project |
+| `plugins/startup-kickoff/templates/` | The agents, rules, tracker and sprint pages that are written into a project |
 | `plugins/startup-kickoff/scripts/startup_kickoff.py` | Picks the roles, fills in the templates and draws the picture |
 | `examples/` | Two finished teams, rebuilt by `examples/refresh.py` |
 | `directory/` | The edition without scripts for Claude's plugin directory. Built by `tools/build_directory_edition.py`; never edit it by hand |

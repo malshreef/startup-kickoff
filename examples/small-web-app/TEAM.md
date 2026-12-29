@@ -22,12 +22,20 @@ Sam is the founder and decides scope, spending and production releases. The prod
 | [Domain expert](../../.claude/agents/domain-expert.md) | Is it right for the field? | `docs/domain/` | Core role |
 | [Security reviewer](../../.claude/agents/security-reviewer.md) | Privacy, access and abuse | read-only | Core role |
 
-## When a story counts as finished
+## When a story counts as done
 
 - `qa`: the tests pass and QA tried to break it
 - `review`: the architect read the change
 - `domain`: the domain expert agrees it is right for clinic scheduling (only on stories that need it)
 - `security`: no path exposes data or access (only on stories that need it)
+- `accept`: you tried it and accepted it yourself (only on stories that need it)
+- The code is merged into the main branch
+
+Until then it is in review, however finished it looks.
+
+## How you follow progress
+
+Work runs in sprints of one week. `docs/sprints/PROGRESS.md` shows what is done, in progress, held up and waiting for you. Each sprint ends with a one-page report. Ask for either with `/sprint`.
 
 ## Roles left out for now
 

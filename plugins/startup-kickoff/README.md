@@ -18,7 +18,7 @@ It works best in Claude Code, in an empty folder, with Python 3.9 or later insta
 
 ## What it runs, writes and sends
 
-- It runs one bundled Python script, `scripts/startup_kickoff.py`, which uses only the standard library and makes no network requests. The project it creates also gets a small tracker script, `tools/epic.py`, which works the same way.
+- It runs one bundled Python script, `scripts/startup_kickoff.py`, which uses only the standard library and makes no network requests. The project it creates also gets two small scripts, `tools/epic.py` for the state of each story and `tools/sprint.py` for the progress page and reports, which work the same way.
 - It writes only inside the project folder and never overwrites a file you edited.
 - The plugin has no server and collects no data. Your answers stay in `.startup-kickoff/config.json` in your project.
 - Claude may search the web to check cloud services and prices.

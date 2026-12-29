@@ -17,6 +17,7 @@ Allowed values:
 - `project.name`, `pitch`, `founder` and `domain` are required. `project.key` is 2 to 10 capital letters or digits, starting with a letter.
 - `mobile.tech` and `mobile.platforms` matter only when `surfaces` has `mobile`.
 - `environments` are different names, in the order work moves through them, ending with `production`.
+- `sprint.days` is 7, 14 or 0. 0 means no sprints.
 - `interview.mode` is `default`, `detailed` or `assume`, or empty when there was no interview.
 - `parameters` holds each answer as `{ "value": "…", "from": "founder" }`, where `from` is `founder`, `delegated` or `assumed`.
 
@@ -75,13 +76,14 @@ Take the rows that apply. "Or" names who takes over when the first role is not o
 | `tests/fixtures/` | qa-engineer | sample data without real people | always |
 | `docs/domain/` | domain-expert | rules of the field, with sources | with domain-expert |
 | `docs/monitoring/` | production-monitor | daily production reports | with production-monitor |
+| `docs/sprints/` | product-manager | sprint plan, progress page and reports | `sprint.days` is not 0 |
 | `epics/` | product-manager | live state and evidence of each epic | always |
 | `docs/PRD.md` | product-manager | the product | always |
 | `docs/backlog.csv` | product-manager | epics, stories and acceptance criteria | always |
 
 ## 4. How to fill in a template
 
-The templates are [the project rules](project-rules.md), the files in [roles](roles/), [run-epic](run-epic.md) and [monitor-production](monitor-production.md). Copy the wording exactly and change only the marks:
+The templates are [the project rules](project-rules.md), the files in [roles](roles/), [run-epic](run-epic.md), [sprint](sprint.md) and [monitor-production](monitor-production.md). Copy the wording exactly and change only the marks:
 
 - `{{name}}` is a value from the table below.
 - `{{#if a|b}} … {{else}} … {{/if}}` keeps the first part when any of the names holds, and otherwise the part after `else`, if there is one. An exclamation mark before a name means "does not hold". Blocks can be nested.
@@ -94,6 +96,7 @@ A name in a condition holds when it is a role on the team, a value in `surfaces`
 | `screens` | `surfaces` has `web`, `admin` or `mobile` |
 | `design` | `product-designer` or `ux-designer` is on the team |
 | `staged` | there is more than one environment |
+| `sprints` | `sprint.days` is not 0 |
 | `rtl` | `project.rtl` is true |
 | `stores` | `surfaces` has `mobile` |
 | `ios` | `surfaces` has `mobile` and `mobile.platforms` has `ios` |
@@ -109,6 +112,8 @@ A name in a condition holds when it is a role on the team, a value in `surfaces`
 | `env_list` | The environments, as in "dev, staging and production" |
 | `env_first` | The first environment |
 | `env_before_prod` | The one before production |
+| `sprint_days` | `sprint.days` |
+| `sprint_length` | "one week, weekend included" for 7, "two weeks, weekends included" for 14 |
 | `agents` | Every specialist on the team, by file name, separated by commas |
 | `builders` | In bold, those on the team of: backend-engineer, web-developer, mobile-developer, ai-engineer, data-engineer, devops-engineer, reliability-engineer |
 | `infra_owner` | devops-engineer |
@@ -117,7 +122,7 @@ A name in a condition holds when it is a role on the team, a value in `surfaces`
 | `events_owner` | data-engineer |
 | `flow_owner` | ux-designer, or product-designer |
 | `screen_owner` | ui-designer, or product-designer |
-| `extra_checks` | Those that apply, or "none": `design` with a designer, `data` with product-analyst, `domain` with domain-expert, `security` with security-reviewer |
+| `extra_checks` | Those that apply, or "none": `design` with a designer, `data` with product-analyst, `domain` with domain-expert, `security` with security-reviewer, and always `accept` |
 | `ownership` | A table with Path, Owner and What it holds, from part 3 |
 | `paths:ROLE` | The paths that role owns, from part 3 |
 
@@ -134,6 +139,7 @@ An owner who is not on the team is replaced as in part 3.
 | `CLAUDE.md` | [project rules](project-rules.md) |
 | `.claude/agents/product-manager.md`, and one file for each role on the team | the file of the same name in [roles](roles/) |
 | `.claude/skills/run-epic/SKILL.md` | [run-epic](run-epic.md) |
+| `.claude/skills/sprint/SKILL.md`, unless `sprint.days` is 0 | [sprint](sprint.md) |
 | `.claude/skills/monitor-production/SKILL.md`, with production-monitor only | [monitor-production](monitor-production.md) |
 | `docs/team/TEAM.md` | part 6 |
 | `docs/PARAMETERS.md`, when `parameters` is not empty | A table with Parameter, Value and Chosen by. Chosen by is "You", "Claude, at your request" or "Claude (assumed)". Say above it that the assumed ones should be checked first |
@@ -148,7 +154,7 @@ An owner who is not on the team is replaced as in part 3.
 1. A Mermaid flowchart from the founder to the product manager to one box for each group, listing its roles.
 2. One paragraph: the founder decides scope, spending and production releases; the product manager runs one epic at a time; nobody approves their own work.
 3. A table for each group: Role (linked to its file), Does, Works in ("read-only" if it owns no path), and Why it is on this team.
-4. When a story counts as finished: `qa` and `review` always, and the extra checks on the stories that need them.
+4. When a story counts as done: `qa` and `review` always, the extra checks on the stories that need them, the code merged, and the founder's acceptance of anything they can see or try. With sprints, also that `docs/sprints/PROGRESS.md` shows where the work stands and that `/sprint` updates it.
 5. With more than one environment, how work reaches users, and that each production release needs the founder's separate approval.
 6. The roles left out, and when to add each one. Leave out `product-designer` when there is a UX designer.
 7. How to change the team: run `/startup-kickoff:team` again.

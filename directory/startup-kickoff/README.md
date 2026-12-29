@@ -13,6 +13,8 @@ Takes you from an idea to a project folder an agent team can build. It interview
 | `/startup-kickoff:team` | Sets up the team, or adds and removes roles |
 | `/startup-kickoff:architecture` | Writes draft 0; run again with `detail` to settle open decisions |
 
+The project also gets `/sprint`: it plans one-week sprints, keeps a page with what is done, held up and waiting for you, and writes a short report when a sprint ends.
+
 It works best in Claude Code, in an empty folder.
 
 ## Examples
@@ -31,7 +33,7 @@ It works best in Claude Code, in an empty folder.
 
 ## If something goes wrong
 
-- **The new agents or `/run-epic` are missing:** open a new session in the project folder. They load when a session starts.
+- **The new agents, `/run-epic` or `/sprint` are missing:** open a new session in the project folder. They load when a session starts.
 - **It stopped half way:** run `/startup-kickoff:start` again in the same folder. It carries on from your saved answers.
 - **Anything else:** [open an issue](https://github.com/malshreef/startup-kickoff/issues).
 

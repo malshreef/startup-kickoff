@@ -63,8 +63,8 @@ CHANGES = {
          "and update the cloud in `CLAUDE.md` and in the files under `.claude/agents/` that name it."),
     ],
     "skills/start/references/parameters.md": [
-        ("The settings that the generator uses go in their own fields too: `surfaces`, `mobile`, `team`, `environments`, `tracker`, `cloud`.",
-         "These settings go in their own fields too: `surfaces`, `mobile`, `team`, `environments`, `cloud`."),
+        ("The settings that the generator uses go in their own fields too: `surfaces`, `mobile`, `team`, `environments`, `tracker`, `sprint`, `cloud`.",
+         "These settings go in their own fields too: `surfaces`, `mobile`, `team`, `environments`, `sprint`, `cloud`."),
         ("| `tracker` | Where should the work be tracked? | Files only; GitHub Issues; Jira; Jira and Confluence | Files only |\n", ""),
     ],
     "templates/CLAUDE.md": [
@@ -75,14 +75,19 @@ CHANGES = {
     "templates/skills/run-epic/SKILL.md": [("`epics/<ID>.json`", "`epics/<ID>.md`")],
     "templates/agents/product-manager.md": [
         ("The tracker is `python3 tools/epic.py`. On Windows, use `python` if `python3` is missing.",
-         "The tracker is `epics/<ID>.md`, which you keep up to date yourself. It has one table with a row for each story and the columns Story, Summary, Needs, Passed, Fails and Status, and below it a log with the date, the story, the result and the evidence or reason. Status is to do, in progress, blocked or done."),
+         "The tracker is `epics/<ID>.md`, which you keep up to date yourself. It has one table with a row for each story and the columns Story, Summary, Needs, Passed, Fails and Status, and below it a log with the date, the story, the result and the evidence or reason. Status is to do, in progress, in review, waiting for you, blocked or done."),
         ("Run `epic.py lint` and fix what it finds.", "Fix any story without its own ID, an epic, a release or criteria."),
         ("run `epic.py start <ID> --release <release>`", "write `epics/<ID>.md` with every story of that release"),
+        ("Run `python3 tools/sprint.py update` whenever a status changes, and save each decision of the founder with `sprint.py note decision`.",
+         "Update that page whenever a status changes, and write each decision of the founder in the sprint's report."),
+        ("Run `epic.py begin <story>`. **qa-engineer**", "Mark the story in progress. **qa-engineer**"),
+        ("run `epic.py ready <story>`", "mark the story in review"),
+        ("run `epic.py merged <ID> --evidence <link>`", "write the link in the log"),
         ("Flag the extra checks with `epic.py need`.", "Write them in its Needs column, with any extra check it calls for."),
         ("Record `pass <story> qa` or `fail`.", "Record `qa` or a fail. No other check counts before `qa` has passed."),
         ("Any `fail` clears earlier passes, so the story goes through the checks again.", "Any fail empties the Passed column and adds one to Fails, so the story goes through the checks again."),
         ("After three failures the tracker blocks the story: stop guessing,", "After three failures mark the story blocked: stop guessing,"),
-        ("Keep going until `epic.py check <ID>` exits 0.", "Keep going until every story in `epics/<ID>.md` has passed every check it needs, each with evidence in the log. Read the file again to confirm it; do not go by memory."),
+        ("Keep going until `epic.py check <ID>` exits 0.", "Keep going until every story in `epics/<ID>.md` has passed every check it needs except `accept`, each with evidence in the log. Read the file again to confirm it; do not go by memory."),
         ("to make the check pass", "to finish sooner"),
         ("ask the founder for a daily time, then schedule the `monitor-production` skill.", "tell the founder that running `/monitor-production` once a day gives them the report."),
     ],
@@ -128,11 +133,12 @@ def edition():
     files = {}
     for source in sorted([*FULL.glob("skills/**/*.md"), *FULL.glob("templates/**/*.md")]):
         path = source.relative_to(FULL).as_posix()
-        if path.startswith("skills/workspace/"):
+        if path.startswith(("skills/workspace/", "templates/skills/sprint/")):
             continue
         target = MOVES.get(path, path.replace("templates/agents/", "skills/team/references/roles/"))
         files[target] = changed(path).encode()
     files["skills/team/references/build.md"] = guide().encode()
+    files["skills/team/references/sprint.md"] = (TEXTS / "sprint.md").read_text(encoding="utf-8").encode()
     files["README.md"] = (TEXTS / "README.md").read_text(encoding="utf-8").encode()
     files["LICENSE"] = (REPO / "LICENSE").read_text(encoding="utf-8").encode()
     manifest = json.loads((FULL / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
