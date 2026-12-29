@@ -24,17 +24,17 @@ Creating a project needs the `manage_jira` permission group, which is [off by de
 Show it before you create anything:
 
 - the site, and the project name and key
-- a Kanban board with To do, In progress, Blocked and Done
+- a Kanban board with To do, In progress, Blocked, In review and Done
 - releases: MVP, v1, Later
 - the number of epics and stories, with epics on the timeline
-- with Confluence: one space with PRD, Decisions, Design, Release notes and Runbooks
+- with Confluence: one space with PRD, Decisions, Design, Release notes, Runbooks and, with sprints, Sprint progress with a report under it for each sprint
 
 ## 5. Create
 
 - Jira gives out numbers in order and never reuses them. To keep `KEY-1` in the backlog equal to `KEY-1` in Jira, use an empty project and create the stories first, in key order, one at a time. Then create the epics and link the stories to them.
 - If the numbers cannot match, put the backlog key at the start of each summary and tell the founder.
 - Put acceptance criteria in the description as a list.
-- In a team-managed project, turning on Releases and adding the Blocked column may need a click in the project settings. Give the founder the exact place.
+- In a team-managed project, turning on Releases and adding the Blocked and In review columns may need a click in the project settings. Give the founder the exact place.
 - In Confluence, say at the top of each page which file is the original.
 
 ## 6. Check

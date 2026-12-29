@@ -36,6 +36,7 @@ STARTER = {
     "roles": {"add": [], "remove": []},
     "environments": ["production"],
     "tracker": "files",
+    "sprint": {"days": 7},
     "cloud": "",
     "interview": {"mode": ""},
     "parameters": {},
@@ -52,10 +53,11 @@ DETAIL = {
     "design": "Design and UX", "devops": "DevOps", "data": "Data team", "ai": "AI in the product",
     "personal_data": "Personal data", "regulation": "Regulation and contracts", "data_location": "Data location", "worst_failure": "Worst failure",
     "stack": "Languages and frameworks", "sign_in": "Sign-in", "integrations": "Connections", "scale": "Expected users",
-    "mobile_platforms": "Phone platforms", "mobile_device": "Offline and device features",
+    "sprint": "Sprints and progress reports", "mobile_platforms": "Phone platforms", "mobile_device": "Offline and device features",
 }
 PHONE_ONLY = {"mobile_tech", "mobile_platforms", "mobile_device"}
 MODES = ["default", "detailed", "assume"]
+SPRINTS = [0, 7, 14]  # days; 0 means no sprints
 FROM = {"founder": "You", "delegated": "Claude, at your request", "assumed": "Claude (assumed)"}
 
 CHOICES = {
@@ -149,7 +151,8 @@ def check(config):
         raise ConfigError("config must be an object")
     parameters = config.get("parameters", {})
     cfg = merged(STARTER, {k: v for k, v in config.items() if k != "parameters"})
-    cfg["parameters"], errors = check_parameters(parameters, cfg)
+    # A project started before 0.3 has no sprint setting, and nobody was asked about one.
+    cfg["parameters"], errors = check_parameters(parameters, cfg, set() if "sprint" in config else {"sprint"})
 
     def one_of(label, value, options):
         if value not in options:
@@ -177,6 +180,8 @@ def check(config):
     for key in ("design", "devops", "data"):
         one_of(f"team.{key}", cfg["team"][key], CHOICES[key])
     one_of("tracker", cfg["tracker"], CHOICES["tracker"])
+    if cfg["sprint"]["days"] not in SPRINTS:
+        errors.append(f"sprint.days: {cfg['sprint']['days']} is not one of {', '.join(map(str, SPRINTS))}")
     envs = [e.strip().lower() for e in cfg["environments"]]
     if not envs or not all(envs) or len(set(envs)) != len(envs) or envs[-1] != "production":
         errors.append("environments must be different names, ending with production")
@@ -189,7 +194,7 @@ def check(config):
     return cfg
 
 
-def check_parameters(given, cfg):
+def check_parameters(given, cfg, optional=frozenset()):
     """Makes sure the founder was really asked what the chosen mode promises to ask."""
     mode, errors, out = cfg["interview"]["mode"], [], {}
     if mode and mode not in MODES:
@@ -209,6 +214,8 @@ def check_parameters(given, cfg):
         must_have = {"default": MAIN, "detailed": names, "assume": names}[mode]
         for name in must_have:
             if name in PHONE_ONLY and "mobile" not in cfg["surfaces"]:
+                continue
+            if name in optional and name not in given:
                 continue
             if name not in given:
                 errors.append(f"parameters.{name} is missing" + ("" if mode == "assume" else f"; {mode} mode has to ask the founder"))
@@ -317,7 +324,7 @@ def holds(name, facts):
 
 KNOWN_FACTS = (
     set(ROLES) | set(CHOICES["surfaces"])
-    | {"screens", "design", "staged", "rtl", "ios", "stores", "jira", "confluence", "github", "files"}
+    | {"screens", "design", "staged", "rtl", "ios", "stores", "jira", "confluence", "github", "files", "sprints"}
 )
 
 
@@ -369,6 +376,8 @@ def owned_paths(cfg, roles):
         rows += [("docs/domain/", "domain-expert", "rules of the field, with sources")]
     if "production-monitor" in roles:
         rows += [("docs/monitoring/", "production-monitor", "daily production reports")]
+    if cfg["sprint"]["days"]:
+        rows += [("docs/sprints/", "product-manager", "sprint plan, progress page and reports")]
     rows += [("epics/", "product-manager", "live state and evidence of each epic"),
              ("docs/PRD.md", "product-manager", "the product"),
              ("docs/backlog.csv", "product-manager", "epics, stories and acceptance criteria")]
@@ -385,7 +394,7 @@ def required_checks(roles):
         extra.append("domain")
     if "security-reviewer" in roles:
         extra.append("security")
-    return extra
+    return extra + ["accept"]
 
 
 def context(cfg, roles):
@@ -397,6 +406,8 @@ def context(cfg, roles):
         facts.add("design")
     if len(envs) > 1:
         facts.add("staged")
+    if cfg["sprint"]["days"]:
+        facts.add("sprints")
     if p["rtl"]:
         facts.add("rtl")
     if cfg["tracker"] == "jira-confluence":
@@ -422,6 +433,8 @@ def context(cfg, roles):
         "env_first": envs[0], "env_before_prod": envs[-2] if len(envs) > 1 else envs[0],
         "env_list": ", ".join(envs[:-1]) + (" and " if len(envs) > 1 else "") + envs[-1],
         "env_count": len(envs),
+        "sprint_days": cfg["sprint"]["days"],
+        "sprint_length": {7: "one week, weekend included", 14: "two weeks, weekends included"}.get(cfg["sprint"]["days"], ""),
         "agents": ", ".join(roles),
         "builders": ", ".join(f"**{b}**" for b in builders),
         "infra_owner": first(roles, "devops-engineer"),
@@ -517,9 +530,14 @@ def team_page(cfg, roles):
         out.append("")
     checks = ["`qa`: the tests pass and QA tried to break it", "`review`: the architect read the change"]
     words = {"design": "`design`: the built screens match the design", "data": "`data`: the planned events arrive correctly",
-             "domain": f"`domain`: the domain expert agrees it is right for {p['domain']}", "security": "`security`: no path exposes data or access"}
+             "domain": f"`domain`: the domain expert agrees it is right for {p['domain']}", "security": "`security`: no path exposes data or access",
+             "accept": "`accept`: you tried it and accepted it yourself"}
     checks += [words[c] + " (only on stories that need it)" for c in required_checks(roles)]
-    out += ["## When a story counts as finished", ""] + [f"- {c}" for c in checks] + [""]
+    out += ["## When a story counts as done", ""] + [f"- {c}" for c in checks] + ["- The code is merged into the main branch", "", "Until then it is in review, however finished it looks.", ""]
+    if cfg["sprint"]["days"]:
+        out += ["## How you follow progress", "",
+                f"Work runs in sprints of {'one week' if cfg['sprint']['days'] == 7 else 'two weeks'}. `docs/sprints/PROGRESS.md` shows what is done, in progress, held up and waiting for you. "
+                "Each sprint ends with a one-page report. Ask for either with `/sprint`.", ""]
     envs = cfg["environments"]
     if len(envs) > 1:
         out += ["## How work reaches users", "",
@@ -552,7 +570,10 @@ def make_files(cfg):
     if "production-monitor" in roles:
         files[".claude/skills/monitor-production/SKILL.md"] = template("skills/monitor-production/SKILL.md")
     checks = json.dumps(required_checks(roles))
-    files["tools/epic.py"] = (TEMPLATES / "tools/epic.py").read_text(encoding="utf-8").replace('["design", "data", "domain", "security"]', checks)
+    files["tools/epic.py"] = (TEMPLATES / "tools/epic.py").read_text(encoding="utf-8").replace('["design", "data", "domain", "security", "accept"]', checks)
+    if cfg["sprint"]["days"]:
+        files[".claude/skills/sprint/SKILL.md"] = template("skills/sprint/SKILL.md")
+        files["tools/sprint.py"] = (TEMPLATES / "tools/sprint.py").read_text(encoding="utf-8").replace("DAYS = 7", f"DAYS = {cfg['sprint']['days']}")
     files["docs/team/TEAM.md"] = team_page(cfg, roles)
     files["docs/team/team.svg"] = chart(cfg, roles)
     if cfg["parameters"]:
@@ -640,7 +661,7 @@ def main():
         if path.exists():
             sys.exit(f"{path} already exists; edit it instead")
         write(path, json.dumps({**STARTER, "interview": {"mode": args.mode}}, indent=2, ensure_ascii=False) + "\n")
-        print(f"Wrote {path}\nAllowed values: {json.dumps(CHOICES)}\nroles.add and roles.remove take: {', '.join(ROLES)}")
+        print(f"Wrote {path}\nAllowed values: {json.dumps(CHOICES)}\nsprint.days takes: {', '.join(map(str, SPRINTS))} (0 means no sprints)\nroles.add and roles.remove take: {', '.join(ROLES)}")
         if args.mode:
             asked = {"default": "the first list was asked; include the second where you have a value", "detailed": "both lists were asked", "assume": "fill in both lists"}
             print(f"parameters, main: {', '.join(MAIN)}\nparameters, detail: {', '.join(DETAIL)}\nIn {args.mode} mode {asked[args.mode]}.")

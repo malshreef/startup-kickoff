@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Tracks an epic. A story is finished only when every required check has passed."""
+"""Tracks an epic. A story is done only when its checks have passed, its code is merged,
+and the founder has accepted it if it is something they can see or try."""
 import argparse
 import csv
 import json
@@ -9,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_CHECKS = ["qa", "review"]
-EXTRA_CHECKS = ["design", "data", "domain", "security"]
+EXTRA_CHECKS = ["design", "data", "domain", "security", "accept"]
 MAX_FAILS = 3
 COLUMNS = ["Issue Type", "Issue ID", "Summary", "Description", "Acceptance Criteria", "Priority", "Release", "Parent", "Labels"]
 
@@ -76,12 +77,21 @@ def in_release(value, release):
     return any(part.split()[0].lower() == release.lower() for part in value.split("/") if part.strip())
 
 
+def waiting(story):
+    """The team's own checks that have not passed yet. The founder's acceptance is not one of them."""
+    return [c for c in story["required"] if c != "accept" and c not in story["passed"]]
+
+
 def status(story):
     if story["blocked"]:
         return "blocked"
-    if all(check in story["passed"] for check in story["required"]):
-        return "done"
-    return "in progress" if story["passed"] or story["log"] else "to do"
+    if not waiting(story):
+        if "accept" in story["required"] and "accept" not in story["passed"]:
+            return "waiting for you"
+        return "done" if story.get("merged") else "in review"
+    if story.get("ready") or story["passed"]:
+        return "in review"
+    return "in progress" if story["log"] else "to do"
 
 
 def log(story, event, note):
@@ -102,6 +112,8 @@ def start(args):
             "release": r["Release"],
             "required": list(BASE_CHECKS),
             "passed": {},
+            "ready": False,
+            "merged": "",
             "fails": 0,
             "blocked": "",
             "log": [],
@@ -114,12 +126,16 @@ def start(args):
 def board(state):
     print(f"{state['epic']} ({state['release']})")
     for key, s in state["stories"].items():
-        waiting = [c for c in s["required"] if c not in s["passed"]]
-        detail = s["blocked"] or (f"waiting for {', '.join(waiting)}" if waiting else "")
-        print(f"  {key:8} {status(s):12} {s['summary']}" + (f"  [{detail}]" if detail else ""))
-    done = sum(status(s) == "done" for s in state["stories"].values())
-    print(f"  {done} of {len(state['stories'])} finished")
-    return done == len(state["stories"])
+        left = waiting(s)
+        if status(s) == "waiting for you":
+            detail = "the founder has to accept it"
+        else:
+            detail = s["blocked"] or (f"waiting for {', '.join(left)}" if left else "" if s.get("merged") else "not merged yet")
+        print(f"  {key:8} {status(s):15} {s['summary']}" + (f"  [{detail}]" if detail else ""))
+    stories = state["stories"].values()
+    passed = sum(not s["blocked"] and not waiting(s) for s in stories)
+    print(f"  {passed} of {len(stories)} passed the team's checks, {sum(status(s) == 'done' for s in stories)} done")
+    return passed == len(stories)
 
 
 def main():
@@ -131,8 +147,14 @@ def main():
     p = sub.add_parser("start")
     p.add_argument("epic")
     p.add_argument("--release", default="MVP")
-    for name in ("board", "check"):
-        sub.add_parser(name).add_argument("epic")
+    sub.add_parser("board", help="show every story").add_argument("epic")
+    sub.add_parser("check", help="succeeds when every story has passed the team's checks").add_argument("epic")
+    p = sub.add_parser("merged", help="record that the epic's code is in the main branch")
+    p.add_argument("epic"), p.add_argument("--evidence", required=True)
+    p = sub.add_parser("begin", help="building has started")
+    p.add_argument("epic"), p.add_argument("story")
+    p = sub.add_parser("ready", help="the build is ready for its checks")
+    p.add_argument("epic"), p.add_argument("story")
     p = sub.add_parser("need", help="require an extra check")
     p.add_argument("epic"), p.add_argument("story"), p.add_argument("checks", nargs="+", choices=EXTRA_CHECKS)
     p = sub.add_parser("pass", help="record a passed check")
@@ -155,12 +177,29 @@ def main():
     if args.cmd in ("board", "check"):
         finished = board(state)
         sys.exit(0 if finished or args.cmd == "board" else 1)
+    if args.cmd == "merged":
+        if not args.evidence.strip():
+            sys.exit("Evidence cannot be empty")
+        unready = [key for key, s in state["stories"].items() if s["blocked"] or waiting(s)]
+        if unready:
+            sys.exit(f"These stories have not passed their checks: {', '.join(unready)}")
+        for s in state["stories"].values():
+            s["merged"] = args.evidence
+            log(s, "merged", args.evidence)
+        save(state)
+        board(state)
+        return
 
     story = state["stories"].get(args.story)
     if story is None:
         sys.exit(f"{args.story} is not in {args.epic} ({state['release']})")
     if args.cmd == "need":
         story["required"] += [c for c in args.checks if c not in story["required"]]
+    elif args.cmd in ("begin", "ready"):
+        if story["blocked"]:
+            sys.exit(f"{args.story} is blocked: {story['blocked']}")
+        story["ready"] = args.cmd == "ready"
+        log(story, args.cmd, "")
     elif args.cmd == "pass":
         if story["blocked"]:
             sys.exit(f"{args.story} is blocked: {story['blocked']}")
@@ -170,10 +209,12 @@ def main():
             sys.exit("Evidence cannot be empty")
         if args.check != "qa" and "qa" not in story["passed"]:
             sys.exit("QA has to pass first")
+        if args.check == "accept" and waiting(story):
+            sys.exit(f"The team's checks come first: {', '.join(waiting(story))}")
         story["passed"][args.check] = args.evidence
         log(story, f"pass {args.check}", args.evidence)
     elif args.cmd == "fail":
-        story["passed"] = {}
+        story["passed"], story["ready"], story["merged"] = {}, False, ""
         story["fails"] += 1
         log(story, "fail", args.reason)
         if story["fails"] >= MAX_FAILS:

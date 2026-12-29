@@ -51,7 +51,7 @@ Alex is the founder and decides scope, spending and production releases. The pro
 | --- | --- | --- | --- |
 | [Production monitor](../../.claude/agents/production-monitor.md) | Daily bugs and ideas report | `docs/monitoring/` | You asked for a watch after launch |
 
-## When a story counts as finished
+## When a story counts as done
 
 - `qa`: the tests pass and QA tried to break it
 - `review`: the architect read the change
@@ -59,6 +59,14 @@ Alex is the founder and decides scope, spending and production releases. The pro
 - `data`: the planned events arrive correctly (only on stories that need it)
 - `domain`: the domain expert agrees it is right for peer-to-peer rental (only on stories that need it)
 - `security`: no path exposes data or access (only on stories that need it)
+- `accept`: you tried it and accepted it yourself (only on stories that need it)
+- The code is merged into the main branch
+
+Until then it is in review, however finished it looks.
+
+## How you follow progress
+
+Work runs in sprints of one week. `docs/sprints/PROGRESS.md` shows what is done, in progress, held up and waiting for you. Each sprint ends with a one-page report. Ask for either with `/sprint`.
 
 ## How work reaches users
 

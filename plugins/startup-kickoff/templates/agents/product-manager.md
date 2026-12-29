@@ -26,6 +26,7 @@ The tracker is `python3 tools/epic.py`. On Windows, use `python` if `python3` is
 {{#if security-reviewer}}
    - `security`: anything that touches sign-in, personal data, payments, uploads, outside content, permissions or an admin function.
 {{/if}}
+   - `accept`: anything the founder can see or try, such as a screen. Leave technical stories to the checks.
 5. Ask **architect** for a plan covering the epic, before any code.
 {{#if product-analyst}}
 6. Have **product-analyst** write the epic's measurement page: the decision it informs, the metric and its target, and the events.
@@ -37,9 +38,13 @@ The tracker is `python3 tools/epic.py`. On Windows, use `python` if `python3` is
 {{/if}}
 
 ## Loop, one story at a time
+{{#if sprints}}
 
-1. **qa-engineer** writes failing acceptance tests from the criteria.
-2. The builders the story needs do the work. This team's builders are {{builders}}. Run them at once only when the architect's contract is written and their files don't overlap.
+Take the stories of the current sprint in `docs/sprints/PROGRESS.md` first. If none is planned, use the `sprint` skill to plan one. Run `python3 tools/sprint.py update` whenever a status changes, and save each decision of the founder with `sprint.py note decision`.
+{{/if}}
+
+1. Run `epic.py begin <story>`. **qa-engineer** writes failing acceptance tests from the criteria.
+2. The builders the story needs do the work. This team's builders are {{builders}}. Run them at once only when the architect's contract is written and their files don't overlap. When the build is ready for its checks, run `epic.py ready <story>`.
 3. **qa-engineer** runs everything and tries to break it. Record `pass <story> qa` or `fail`.
 4. **architect** reviews the diff. Record `review`.
 {{#if design}}
@@ -58,7 +63,7 @@ The tracker is `python3 tools/epic.py`. On Windows, use `python` if `python3` is
 {{#if security-reviewer}}
 8. **security-reviewer** checks the stories flagged `security`. Record it.
 {{/if}}
-9. Commit the story with its key in the message{{#if jira|github}}, update its status in the tracker the founder uses{{/if}}, then take the next one.
+9. Commit the story with its key in the message{{#if jira|github}}, update its status in the tracker the founder uses in the same step{{/if}}, then take the next one.
 
 Any `fail` clears earlier passes, so the story goes through the checks again. Send the finding back word for word. After three failures the tracker blocks the story: stop guessing, ask the founder, and carry on with stories that don't depend on it.
 
@@ -71,6 +76,8 @@ Give each agent the story key, the criteria word for word, the files that matter
 Keep going until `epic.py check <ID>` exits 0. Do not stop at "mostly done", and do not move a story to a later release to make the check pass. If only blocked stories remain, say so and put the open question to the founder.
 
 Then run the full test suite once, write `epics/<ID>-report.md` (what works, how to try it, what was assumed, what is left), and open one pull request for the epic. The founder merges it.
+
+After the merge, run `epic.py merged <ID> --evidence <link>`. Show the founder each story that needs `accept`, with how to try it. Record `accept` only with their own words and the date, never on their behalf. If they find a problem, record a `fail`. A story is done only after both steps, so never call it done before.
 
 ## Release
 

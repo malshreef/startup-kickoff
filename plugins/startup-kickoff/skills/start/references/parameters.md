@@ -9,7 +9,7 @@ Record each one in the config under `parameters`, by the name in the first colum
 }
 ```
 
-`from` is `founder` (they answered), `delegated` (they said "you decide") or `assumed` (nobody asked them). When one answer settles another, such as Core settling `design` as none, record both as `founder` and don't ask twice. The settings that the generator uses go in their own fields too: `surfaces`, `mobile`, `team`, `environments`, `tracker`, `cloud`.
+`from` is `founder` (they answered), `delegated` (they said "you decide") or `assumed` (nobody asked them). When one answer settles another, such as Core settling `design` as none, record both as `founder` and don't ask twice. The settings that the generator uses go in their own fields too: `surfaces`, `mobile`, `team`, `environments`, `tracker`, `sprint`, `cloud`.
 
 ## Default mode: the main parameters
 
@@ -91,9 +91,10 @@ All of these are asked in default and detailed mode.
 | `integrations` | What must it connect to? | Only what the first version cannot work without |
 | `scale` | How many users in the first year, and are there peaks? | Under 1,000, no sharp peaks |
 
-**Round 8, phone app** (only with a phone app)
+**Round 8, progress and phone app**
 
 | Name | Question | If assumed |
 | --- | --- | --- |
-| `mobile_platforms` | iPhone, Android or both? | Both |
-| `mobile_device` | Must it work offline or use the camera, location or notifications? | Only what the first version needs |
+| `sprint` | How long is a sprint? One week, two weeks, or no sprints. Each has a progress page and ends with a one-page report. → `sprint.days`: 7, 14 or 0 | One week, weekend included |
+| `mobile_platforms` | iPhone, Android or both? (only with a phone app) | Both |
+| `mobile_device` | Must it work offline or use the camera, location or notifications? (only with a phone app) | Only what the first version needs |

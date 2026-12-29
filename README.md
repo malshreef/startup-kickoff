@@ -7,7 +7,8 @@ A Claude Code plugin that takes you from an idea to a project an agent team can 
 1. **A PRD and backlog:** the smallest useful version, with stories that have testable acceptance criteria.
 2. **An agent team:** only the roles your project needs, with a picture of the structure and a page explaining each role.
 3. **A draft architecture:** cloud, shape, diagram, cost range and the assumptions to check. You detail it later.
-4. **A workspace, if you want one:** Jira and Confluence, Jira alone, GitHub Issues, or just files.
+4. **Weekly sprints you can follow:** one page with what is done, held up and waiting for you, and a short report when each sprint ends.
+5. **A workspace, if you want one:** Jira and Confluence, Jira alone, GitHub Issues, or just files.
 
 ![Example team for a phone app marketplace: a founder, a product manager and 15 specialists](examples/mobile-marketplace/team.svg)
 
@@ -65,7 +66,9 @@ Every project starts with a small core. Your answers add the rest.
 
 See the generated page for [a small web app](examples/small-web-app/TEAM.md) and [a phone app marketplace](examples/mobile-marketplace/TEAM.md).
 
-**How the team works.** You are the founder. The product manager is your main session: it takes one epic at a time and directs the specialists. QA writes the tests before the code exists, and whoever builds a story never approves it. A small tracker, `tools/epic.py`, counts a story as finished only when every check it needs has passed with evidence. Merging and releasing stay your decision.
+**How the team works.** You are the founder. The product manager is your main session: it takes one epic at a time and directs the specialists. QA writes the tests before the code exists, and whoever builds a story never approves it. Merging and releasing stay your decision.
+
+**How you follow it.** Run `/sprint plan` to choose the week's stories, `/sprint` to see where they stand, and `/sprint close` for the report. A story is done only when its checks passed with evidence, its code is merged and you accepted it, if it is something you can see or try. "Nearly there" stays in review. Choose two-week sprints or none if you prefer.
 
 A larger team uses more of your Claude usage on each story, so start small and add roles when `docs/team/TEAM.md` says it is time.
 

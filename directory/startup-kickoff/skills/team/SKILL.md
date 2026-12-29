@@ -48,6 +48,10 @@ Ask in groups, with the `AskUserQuestion` tool when it is available. Skip what i
 **Monitoring after launch** → `team.monitoring`
 - Should an agent check production every day and report bugs and improvement ideas? It starts at go-live and is read-only.
 
+**Sprints** → `sprint.days`
+- `7`: one week, weekend included. The default. A page shows what is done, in progress, held up and waiting for the founder, and each sprint ends with a one-page report.
+- `14`: two weeks. `0`: no sprints, for a very small project.
+
 **AI in the product** → `team.ai`
 - Does a feature depend on an AI model's answers? Using agents to build the product does not count.
 

@@ -47,7 +47,7 @@ Read [the parameter list](references/parameters.md). It has every parameter, the
 
 Show one table with every parameter, its value, and who chose it: the founder, or you. Include the project name, what to call the founder, the field for the domain expert, and the short key for stories.
 
-- **Default and detailed:** ask for one approval with `AskUserQuestion`: "Create the project", "Change something". In default mode, point out the two or three assumptions most worth changing.
+- **Default and detailed:** ask for one approval with `AskUserQuestion`: "Create the project", "Change something". In default mode, point out the two or three assumptions most worth changing, and say that work runs in one-week sprints with a progress page and a report, unless they want another length or none.
 - **Assume:** show it and carry on without waiting.
 
 ## 5. Create the project
@@ -68,4 +68,4 @@ No mode covers creating anything outside this folder.
 1. Check that the pieces agree: the PRD, the config, the architecture and `CLAUDE.md` name the same surfaces, cloud and environments, and the backlog follows its format: every story has its own ID, an epic, a release and criteria.
 2. If the folder is not a git repository, suggest that the founder makes it one, so that every change can be undone.
 3. Close with a short summary: the team, the MVP in one line, and the assumptions that matter most, with the most costly to change later first. In assume mode, say that any of them can be changed by naming it, and that `docs/PARAMETERS.md` lists them all.
-4. Give the next command, `/run-epic E1 MVP`. New project agents and skills load when a session starts, so tell the founder to open a new session in the project folder first.
+4. Give the next commands: `/sprint plan` when the project uses sprints, then `/run-epic E1 MVP`. New project agents and skills load when a session starts, so tell the founder to open a new session in the project folder first.
